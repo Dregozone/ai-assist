@@ -5,5 +5,5 @@ paths:
 
 # General
 
-## Reverb requires downgraded Guzzle 7 (psr7 ^2)
-laravel/reverb 1.x requires guzzlehttp/psr7 ^2.6, which conflicts with the Guzzle 8 / psr7 3.x the starter kit shipped. Installing Reverb downgraded guzzlehttp/guzzle 8→7.15 and psr7 3→2.13 (via `composer require laravel/reverb -W`). All dependents (framework, boost) accept Guzzle 7.15, so this is safe. Do not try to bump Guzzle back to 8 while Reverb 1.x is installed — it will break the dependency resolution.
+## Guzzle 8 is fine with Reverb 1.15+
+laravel/reverb before 1.15 required guzzlehttp/psr7 ^2.6, which forced Guzzle down to 7.x / psr7 2.x. Reverb 1.15 accepts psr7 `^2.6|^3.0`, so Guzzle 8 / psr7 3 / promises 3 now resolve together. If an older Reverb is ever pinned again, Guzzle has to go back to 7 with it.
